@@ -121,14 +121,9 @@ GSS:
 
 ---
 
-## 📝 **License**
+## 🙏 **Acknowledgements**
 
-Specify how your project can be used by others. Choose an appropriate license and link it here (e.g., MIT, Apache 2.0). Make sure your Challenge Advisor approves of the selected license type. 
-
-**Example:**
-This project is licensed under the MIT License.
-
----
+Thank you to Coach Rajshri Jain, and Challenge Advisors Tim Liu and Jim Thompson for supporting us along the way!
 
 ## 📄 **References**
 
@@ -136,6 +131,11 @@ https://claudepeppercenter.fsu.edu/onet-261/
 
 ---
 
-## 🙏 **Acknowledgements**
+## 📝 **License**
 
-Thank you to Coach Rajshri Jain, and Challenge Advisors Tim Liu and Jim Thompson for supporting us along the way!
+This project is licensed under the MIT License.
+
+---
+
+
+

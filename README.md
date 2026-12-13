@@ -16,7 +16,7 @@ Job satisfaction can affect employee well being and engagement, which makes it a
 |------------------|---------------|--------------------------------------------------------------------------|
 | Jessica Liao     | @jessl314     | GSS EDA, modeling: 2018,2022 baseline + ONET and 'fit' features             |
 | Aishwarya Ramesh | @ashram15     | GSS EDA, data preprocessing, modeling 2016-2024 GSS baseline demographics + ONET features    |     
-| Angelina Binu    | @angbinu      | Gallup EDA, data preprocessing, baseline modeling                    |
+| Angelina Binu    | @angbinu      | Gallup EDA, data preprocessing, baseline and O*NET modeling, model evaluation and comparison |     
 | Miskatul Moon    | @miskatulmoon | exploratory data analysis (EDA), data preprocessing                      |
 | Shiv Patel   | @shiv-355 | exploratory data analysis (EDA), data preprocessing                      |
 

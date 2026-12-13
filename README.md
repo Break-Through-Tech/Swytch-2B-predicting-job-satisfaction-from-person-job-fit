@@ -1,78 +1,122 @@
-# AI Studio Challenge Project Title
+# Swytch 2B: What Makes Work Work?
 
-> 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
+## 🏗️ **Project Overview**: Prediction Job Satisfaction From Person-Job Fit
+
+This project is part of the Break Through Tech AI Program and was completed through the AI Studio, where we work with an industry partner to apply machine learning to a real world problem.
+
+Our AI Studio host company is **Swytch**. The objective of this project is to predict job satisfaction using survey and occupational data, with a particular focus on **person job fit**, which is essentially how well an individual's work values and preferences align with the characteristics of their occupation. We are exploring data from sources such as the General Social Survey (GSS), Gallup, and O*NET to develop features and machine learning models that can help predict job satisfaction.
+
+Job satisfaction can affect employee well being and engagement, which makes it a meaningful problem for both individuals and organizations. By investigating whether person job fit can improve predictions of job satisfaction beyond basic demographic and workplace factors, this project could provide insight into how the better alignment of workers and occupations can be identified and understood.
 
 ---
 
 ### 👥 **Team Members**
 
-**Example:**
-
-| Name             | GitHub Handle | Contribution                                                             |
+| Name             | GitHub Handle | Contribution                                                               |
 |------------------|---------------|--------------------------------------------------------------------------|
-| Taylor Nguyen    | @taylornguyen | Data exploration, visualization, overall project coordination            |
-| Jordan Ramirez   | @jramirez     | Data collection, exploratory data analysis (EDA), dataset documentation  |
-| Amina Hassan     | @aminahassan  | Data preprocessing, feature engineering, data validation                 |
-| Priya Mehta      | @pmehta       | Model selection, hyperparameter tuning, model training and optimization  |
-| Chris Park       | @chrispark    | Model evaluation, performance analysis, results interpretation           |
+| Jessica Liao     | @jessl314     | GSS EDA, modeling: 2018,2022 baseline + ONET and 'fit' features             |
+| Aishwarya Ramesh | @ashram15     | GSS EDA, data preprocessing, modeling 2016-2024 GSS baseline demographics + ONET features    |     
+| Angelina Binu    | @angbinu      | Gallup EDA, data preprocessing, baseline modeling                    |
+| Miskatul Moon    | @miskatulmoon | exploratory data analysis (EDA), data preprocessing                      |
+| Shiv Patel   | @shiv-355 | exploratory data analysis (EDA), data preprocessing                      |
+
+Emails
+
+| Name             | Emails        | 
+|------------------|---------------|
+| Jessica Liao     | jessica.liao995@gmail.com    |
+| Aishwarya Ramesh | ashram1015@gmail.com         |   
+| Angelina Binu    | angelinabinu648@gmail.com    |
+| Miskatul Moon    | miskatulmoon@gmail.com       |
+| Shiv Patel   | spate310@asu.edu       |
+
 
 ---
 
 ## 🎯 **Project Highlights**
 
-**Example:**
-
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
+- Merged 2016-2024 GSS data with O*NET and [INSERT YEARS] Gallup data with O*NET to create a comprehensive dataset for our modeling
+- Developed machine learning models using Logistic Regression, Random Forest, Decision Tree, LightGBM, and Keras Neural Networks to address predicting job satisfaction.
+- Achieved a 0.787 AUC with Random Forest and 0.92 F1 score with LightGBM by conducting a year subset experiment for GSS
+- Generated valuable insights, such as that autonomy and advancement are top drivers of satisfaction, to inform buisness decisions at Swytch.
 
 ---
 
 ## 👩🏽‍💻 **Setup and Installation**
 
-**Provide step-by-step instructions so someone else can run your code and reproduce your results. Depending on your setup, include:**
+1. Clone the repository:
 
-* How to clone the repository
-* How to install dependencies
-* How to set up the environment
-* How to access the dataset(s)
-* How to run the notebook or scripts
+   ```bash
+   git clone git@github.com:Break-Through-Tech/Swytch-2B-predicting-job-satisfaction-from-person-job-fit.git
+   cd Swytch-2B-predicting-job-satisfaction-from-person-job-fit
+   ```
 
----
+2. Set up and activate a virtual environment:
 
-## 🏗️ **Project Overview**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+3. Install dependencies:
 
-**Describe:**
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
 
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
+4. Make the datasets available. The `data/` directory is not tracked by Git, so obtain the GSS data separately. The cleaning notebook needs the processed file at `data/interim/gss_2016_2024_all_cols.parquet`. To regenerate that file from the source data, place `gss7224_r3a.dta` at `data/raw/gss7224_r3a.dta`.
+
+5. Run the GSS cleaning notebook from its directory so its relative dataset paths work:
+
+   ```bash
+   cd notebooks/gss_eda
+   jupyter notebook GSS_cleaning.ipynb
+   ```
+
+   In Jupyter, run the notebook cells in order.
 
 ---
 
 ## 📊 **Data Exploration**
 
-**You might consider describing the following (as applicable):**
 
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
+Data Used and Exploratory Data Analysis
+
+| Dataset          | Location      | Size & Role |
+|------------------|---------------| -------------|
+| GSS 2016-2024   |     |                     |
+| GSS 2018, 2022 |       |     |
+| ONET (FSU)   |   |     |
+| Gallup  |       |    |
+
+How we matched Gallup/GSS with ONET
+
+Insights from your Exploratory Data Analysis (EDA)
+
+Challenges and assumptions when working with the dataset(s)
 
 **Potential visualizations to include:**
 
 * Plots, charts, heatmaps, feature visualizations, sample dataset images
 
+![Logistic Regression drivers of job satisfaction](presentation_visuals/03_logreg_drivers.png)
+
+![Job Satisfaction by Occupation Field]
+(../presentation_visuals/01_occupation_satisfaction.png)
+
+![Logistic Regression drivers of job satisfaction (2018-2022 data + job fit features)](../presentation_visuals/07_teammate_models_comparison.png)
+
 ---
 
 ## 🧠 **Model Development**
 
-**You might consider describing the following (as applicable):**
-
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
+* Logistic Regression, Random Forest, Neural Network, LightGBM 
+* Feature selection and Hyperparameter tuning strategies. Selected features 
 * Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+
+GSS:
+- developed a series of experiments using Logistic Regression, Random Forest, Decision Tree, LightGBM and Keras Neural Network
+- AUC/F1 evaulation metrics, baseline performace
+- 
 
 
 ---
@@ -96,26 +140,29 @@
 **You might consider addressing the following (as applicable):**
 
 * What are some of the limitations of your model?
+- For GSS, no consistent personal work value features, which is why we experimented with a smaller subset of the data that had some job fit features
 * What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+- explore other datasets such as the ISSP or NCSG that have more personal work value related features
+- combine fit scoring analysis with feature analysis to see if we can improve our prediction even more.
 
+---
+
+## 🙏 **Acknowledgements**
+
+Thank you to Coach Rajshri Jain, and Challenge Advisors Tim Liu and Jim Thompson for supporting us along the way!
+
+## 📄 **References**
+
+FSU datset: https://claudepeppercenter.fsu.edu/onet-261/ 
+ONET: https://www.onetcenter.org/database.html
+GSS: https://gss.norc.org/
 ---
 
 ## 📝 **License**
 
-Specify how your project can be used by others. Choose an appropriate license and link it here (e.g., MIT, Apache 2.0). Make sure your Challenge Advisor approves of the selected license type. 
-
-**Example:**
 This project is licensed under the MIT License.
 
 ---
 
-## 📄 **References** (Optional but encouraged)
 
-Cite relevant papers, articles, or resources that supported your project.
 
----
-
-## 🙏 **Acknowledgements** (Optional but encouraged)
-
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.

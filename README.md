@@ -15,7 +15,7 @@ Job satisfaction can affect employee well being and engagement, which makes it a
 | Name             | GitHub Handle | Contribution                                                               |
 |------------------|---------------|--------------------------------------------------------------------------|
 | Jessica Liao     | @jessl314     | GSS EDA, modeling: 2018,2022 baseline + ONET and 'fit' features             |
-| Aishwarya Ramesh | @ashram15     | GSS EDA, data preprocessing, modeling 2016-2024 baseline + ONET features    |     
+| Aishwarya Ramesh | @ashram15     | GSS EDA, data preprocessing, modeling 2016-2024 GSS baseline demographics + ONET features    |     
 | Angelina Binu    | @angbinu      | Gallup EDA, data preprocessing, baseline modeling                    |
 | Miskatul Moon    | @miskatulmoon | exploratory data analysis (EDA), data preprocessing                      |
 | Shiv Patel   | @shiv-355 | exploratory data analysis (EDA), data preprocessing                      |
@@ -36,21 +36,43 @@ Emails
 ## 🎯 **Project Highlights**
 
 - Merged 2016-2024 GSS data with O*NET and [INSERT YEARS] Gallup data with O*NET to create a comprehensive dataset for our modeling
-- Developed machine learning models using Logistic Regression, Random Forest, Decision Tree, LightGBM, and Kera Neural Networks to address predicting job satisfaction.
+- Developed machine learning models using Logistic Regression, Random Forest, Decision Tree, LightGBM, and Keras Neural Networks to address predicting job satisfaction.
 - Achieved a 0.787 AUC with Random Forest and 0.92 F1 score with LightGBM by conducting a year subset experiment for GSS
-- Generated valuable insights, such as that autonomy and advancement are top drivers of satisfaction, to inform buisness decisions at Swytch
+- Generated valuable insights, such as that autonomy and advancement are top drivers of satisfaction, to inform buisness decisions at Swytch.
 
 ---
 
 ## 👩🏽‍💻 **Setup and Installation**
 
-**Provide step-by-step instructions so someone else can run your code and reproduce your results. Depending on your setup, include:**
+1. Clone the repository:
 
-* How to clone the repository
-* How to install dependencies
-* How to set up the environment
-* How to access the dataset(s)
-* How to run the notebook or scripts
+   ```bash
+   git clone git@github.com:Break-Through-Tech/Swytch-2B-predicting-job-satisfaction-from-person-job-fit.git
+   cd Swytch-2B-predicting-job-satisfaction-from-person-job-fit
+   ```
+
+2. Set up and activate a virtual environment:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+3. Install dependencies:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+4. Make the datasets available. The `data/` directory is not tracked by Git, so obtain the GSS data separately. The cleaning notebook needs the processed file at `data/interim/gss_2016_2024_all_cols.parquet`. To regenerate that file from the source data, place `gss7224_r3a.dta` at `data/raw/gss7224_r3a.dta`.
+
+5. Run the GSS cleaning notebook from its directory so its relative dataset paths work:
+
+   ```bash
+   cd notebooks/gss_eda
+   jupyter notebook GSS_cleaning.ipynb
+   ```
+
+   In Jupyter, run the notebook cells in order.
 
 ---
 
@@ -76,14 +98,19 @@ Challenges and assumptions when working with the dataset(s)
 
 * Plots, charts, heatmaps, feature visualizations, sample dataset images
 
+![Logistic Regression drivers of job satisfaction](presentation_visuals/03_logreg_drivers.png)
+
+![Job Satisfaction by Occupation Field]
+(../presentation_visuals/01_occupation_satisfaction.png)
+
+![Logistic Regression drivers of job satisfaction (2018-2022 data + job fit features)](../presentation_visuals/07_teammate_models_comparison.png)
+
 ---
 
 ## 🧠 **Model Development**
 
-**You might consider describing the following (as applicable):**
-
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
+* Logistic Regression, Random Forest, Neural Network, LightGBM 
+* Feature selection and Hyperparameter tuning strategies. Selected features 
 * Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
 
 GSS:

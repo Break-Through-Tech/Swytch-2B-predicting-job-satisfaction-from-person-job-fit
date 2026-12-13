@@ -14,6 +14,9 @@ TEAL = '#2A9D8F'
 CORAL = '#E76F51'
 SLATE = '#457B9D'
 GOLD = '#E9C46A'
+GREEN = '#3A8A6D'
+BLUE  = '#1A4BB1'
+RED = '#C13420'
 
 plt.rcParams.update({
     'font.family': 'sans-serif',
@@ -91,50 +94,52 @@ plt.close()
 # ==============================================================================
 # 2. VISUAL 2: MODEL & THRESHOLD EXPERIMENTATION PROGRESSION
 # ==============================================================================
+
 experiments = [
-    'LogReg\n(Demographics\nOnly)',
-    'LogReg\n(O*NET\nMedian Split)',
-    'LogReg\n(O*NET\nContinuous)',
-    'LogReg\n(O*NET >= 3.0)\n[WINNER]',
-    'Random Forest\n(Untuned,\n>= 3.0)',
-    'Random Forest\n(Tuned,\nContinuous)',
-    'Random Forest\n(Tuned,\n>= 3.0)',
-    'Keras NN\n(Multi-Layer,\n>= 3.0)' # O*NET work values threshold of 3.0
+    'LogReg\n(Demographics Only)',
+    'LogReg\n(O*NET Median Split)',
+    'LogReg\n(O*NET Continuous)',
+    'LogReg (O*NET >= 3.0)',
+    'Random Forest\n(Untuned, >= 3.0)',
+    'Random Forest\n(Tuned, Continuous)',
+    'Random Forest\n(Tuned, >= 3.0)',
+    'Keras NN\n(Multi-Layer, >= 3.0)'  # O*NET work values threshold of 3.0
 ]
 auc_scores = [0.6894, 0.6883, 0.6910, 0.6935, 0.6789, 0.6822, 0.6867, 0.6825]
 f1_scores  = [np.nan, 0.6330, 0.6330, 0.6330, 0.5525, 0.5999, 0.6057, 0.6196]
 
-x = np.arange(len(experiments))
-width = 0.36
+y = np.arange(len(experiments))
+height = 0.36  # Uniform thickness across all bars
 
-fig, ax = plt.subplots(figsize=(13, 5.5))
-b_auc = ax.bar(x - width/2, auc_scores, width, label='AUC (ROC)', color=NAVY)
-b_f1  = ax.bar(x + width/2, [0 if np.isnan(v) else v for v in f1_scores], width, label='F1 Score', color=TEAL)
+fig, ax = plt.subplots(figsize=(10, 6.5))
+b_auc = ax.barh(y - height/2, auc_scores, height, label='AUC (ROC)', color=GREEN)
+b_f1  = ax.barh(y + height/2, [0 if np.isnan(v) else v for v in f1_scores], height, label='F1 Score', color=BLUE)
 
 b_auc[3].set_color(GOLD)
-b_auc[3].set_edgecolor(NAVY)
+b_auc[3].set_edgecolor(BLUE)
 b_auc[3].set_linewidth(1.5)
 
-ax.set_ylabel('Score')
+ax.set_xlabel('Score')
 ax.set_title('Model & Feature Engineering Progression (Thresholds & Hyperparameter Tuning)')
-ax.set_xticks(x)
-ax.set_xticklabels(experiments, fontsize=9)
-ax.set_ylim(0.50, 0.74)
-ax.legend(loc='upper right', frameon=True)
+ax.set_yticks(y)
+ax.set_yticklabels(experiments, fontsize=9.5)
+ax.set_xlim(0.50, 0.74)
+ax.invert_yaxis()  # Keep first experiment at the top
+# ax.legend(loc='lower right', frameon=True)
 clean_spines(ax)
-ax.grid(axis='y', linestyle='--', alpha=0.4)
+ax.grid(axis='x', linestyle='--', alpha=0.4)
 
 for bar in b_auc:
-    ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.004,
-            f'{bar.get_height():.4f}', ha='center', va='bottom', fontsize=8.5, fontweight='bold')
+    ax.text(bar.get_width() + 0.003, bar.get_y() + bar.get_height()/2,
+            f'{bar.get_width():.4f}', ha='left', va='center', fontsize=8.5, fontweight='bold')
 
 for bar, val in zip(b_f1, f1_scores):
     if not np.isnan(val):
-        ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.004,
-                f'{val:.4f}', ha='center', va='bottom', fontsize=8.5)
+        ax.text(bar.get_width() + 0.003, bar.get_y() + bar.get_height()/2,
+                f'{val:.4f}', ha='left', va='center', fontsize=8.5)
 
 plt.tight_layout()
-plt.savefig(f'{OUT_DIR}/02_model_threshold_comparison.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUT_DIR}/02_model_threshold_comparison_take2.png', dpi=300, bbox_inches='tight')
 plt.close()
 
 # ==============================================================================
@@ -155,7 +160,7 @@ lr_labels = [
 lr_coefs = [-0.4434, -0.3811, -0.2149, -0.1866, -0.1424, 0.0923, 0.1074, 0.1158, 0.2254, 0.2946]
 
 fig, ax = plt.subplots(figsize=(9.5, 5.5))
-colors_c = [CORAL if c < 0 else TEAL for c in lr_coefs]
+colors_c = [RED if c < 0 else GREEN for c in lr_coefs]
 bars_c = ax.barh(lr_labels, lr_coefs, color=colors_c, height=0.65)
 ax.axvline(0, color='black', linewidth=0.9)
 ax.set_title('Top Drivers of Job Satisfaction & Dissatisfaction (Logistic Regression, >= 3.0)')

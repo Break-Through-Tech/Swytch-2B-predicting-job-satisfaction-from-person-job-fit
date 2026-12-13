@@ -141,7 +141,6 @@ GSS:
 
 * What are some of the limitations of your model?
 - For GSS, no consistent personal work value features, which is why we experimented with a smaller subset of the data that had some job fit features
-- 
 * What would you do differently with more time/resources?
 - explore other datasets such as the ISSP or NCSG that have more personal work value related features
 - combine fit scoring analysis with feature analysis to see if we can improve our prediction even more.
@@ -154,8 +153,9 @@ Thank you to Coach Rajshri Jain, and Challenge Advisors Tim Liu and Jim Thompson
 
 ## 📄 **References**
 
-https://claudepeppercenter.fsu.edu/onet-261/ 
-
+FSU datset: https://claudepeppercenter.fsu.edu/onet-261/ 
+ONET: https://www.onetcenter.org/database.html
+GSS: https://gss.norc.org/
 ---
 
 ## 📝 **License**

@@ -119,20 +119,13 @@ GSS:
 - AUC/F1 evaulation metrics, baseline performace
   
 
-
 ---
 
 ## 📈 **Results & Key Findings**
 
-**You might consider describing the following (as applicable):**
-
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
-
-**Potential visualizations to include:**
-
-* Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
+Gallup Results: [`modeling\output`](modeling\output)  
+GSS Results (Jessica): [results](https://docs.google.com/spreadsheets/d/1rBE3LgzIAKX5BnWUqQ-NkC1qVPmCYkYGc6FHSdTqZ3w/edit?usp=sharing)
+GSS Results (Aishwarya): [results](https://docs.google.com/document/d/1IZEQX58qWEjf3J0Sild_eYqITg8nifvrlSkVpun6iQs/edit?usp=sharing)
 
 ---
 
@@ -148,17 +141,22 @@ GSS:
 
 ---
 
-## 🙏 **Acknowledgements**
+## 🙏 **Acknowledgements**  
 
 Thank you to Coach Rajshri Jain, and Challenge Advisors Tim Liu and Jim Thompson for supporting us along the way!
 
-## 📄 **References**
+---
 
-FSU datset: https://claudepeppercenter.fsu.edu/onet-261/ 
-ONET: https://www.onetcenter.org/database.html
-GSS: https://gss.norc.org/
-QWL
-Gallup
+## 📄 **References**  
+
+FSU datset: [https://claudepeppercenter.fsu.edu/onet-261/](https://claudepeppercenter.fsu.edu/onet-261/)  
+ONET: [https://www.onetcenter.org/database.html](https://claudepeppercenter.fsu.edu/onet-261/)  
+GSS: [https://gss.norc.org/](https://claudepeppercenter.fsu.edu/onet-261/)  
+QWL Overview: [https://gss.norc.org/quality-of-worklife.html](https://gss.norc.org/quality-of-worklife.html)
+- for question/feature information, go the [GSS data explorer](https://gssdataexplorer.norc.org/variables/vfilter) and filter by Quality of Work Life Module  
+
+Gallup: [https://www.gallup.com/analytics/691241/american-job-quality-study.aspx](https://www.gallup.com/analytics/691241/american-job-quality-study.aspx)
+
 ---
 
 ## 📝 **License**
@@ -166,6 +164,3 @@ Gallup
 This project is licensed under the MIT License.
 
 ---
-
-
-

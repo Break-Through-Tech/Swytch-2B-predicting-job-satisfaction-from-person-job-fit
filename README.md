@@ -79,7 +79,7 @@ Emails
 ## 📊 **Data Exploration**
 
 
-Data Used and Exploratory Data Analysis
+### **Data Used and Exploratory Data Analysis**
 
 | Dataset          | Role |
 |------------------|---------------|
@@ -88,20 +88,19 @@ Data Used and Exploratory Data Analysis
 | ONET (FSU)   |  Streamlined GSS/Gallup matching with O*NET occupational values |
 | Gallup  |  Job Quality data which was used to experiment with how person-job fit is determined/scored and how that affects job satisfaction prediction    |
 
-How we matched Gallup/GSS with ONET
+### **How we matched Gallup/GSS with ONET**
 
 We wrote a matching script in Python that utilizes the FSU dataset.
 
-Insights from your Exploratory Data Analysis (EDA)
+### **Insights from your Exploratory Data Analysis (EDA)**
 
 ![Logistic Regression drivers of job satisfaction](presentation_visuals/03_logreg_drivers.png)
 
-![Job Satisfaction by Occupation Field]
-(../presentation_visuals/01_occupation_satisfaction.png)
+![Job Satisfaction by Occupation Field](presentation_visuals/01_occupation_satisfaction.png)
 
-![Logistic Regression drivers of job satisfaction (2018-2022 data + job fit features)](../presentation_visuals/07_teammate_models_comparison.png)
+![Logistic Regression drivers of job satisfaction (2018-2022 data + job fit features)](presentation_visuals/06_teammate_models_comparison.png)
 
-Challenges and assumptions when working with the dataset(s):
+### **Challenges and assumptions when working with the dataset(s)**
 
 - Challenge: class imbalance with a majority of people selecting satisfied or very satisfied. We added class weight balancing parameters to our models and adjusted thresholds to turn satisfaction into a binary variable
 - Challenge: for GSS, there are no consistent personal work value features, chose to model with just 2018 and 2022 data as an experiment since it has job-fit related features from the QWL module

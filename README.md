@@ -110,32 +110,32 @@ We wrote a matching script in Python that utilizes the FSU dataset.
 
 ## 🧠 **Model Development**
 
-* Logistic Regression, Random Forest, Neural Network, LightGBM 
-* Feature selection and Hyperparameter tuning strategies. Selected features 
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
-
 GSS:
 - developed a series of experiments using Logistic Regression, Random Forest, Decision Tree, LightGBM and Keras Neural Network
-- AUC/F1 evaulation metrics, baseline performace
-  
+- AUC/F1 evaulation metrics, 80/20 split for training/test
 
+Gallup:  
+- developed a series of experiments using Logistic Regression, Random Forest, Keras Neural Network
+- AUC/F1 evaluation metrics, 80/20 split for training/test
+  
 ---
 
 ## 📈 **Results & Key Findings**
 
 Gallup Results: [`modeling\output`](modeling\output)  
 GSS Results (Jessica): [results](https://docs.google.com/spreadsheets/d/1rBE3LgzIAKX5BnWUqQ-NkC1qVPmCYkYGc6FHSdTqZ3w/edit?usp=sharing)
-GSS Results (Aishwarya): [results](https://docs.google.com/document/d/1IZEQX58qWEjf3J0Sild_eYqITg8nifvrlSkVpun6iQs/edit?usp=sharing)
+GSS Results (Aishwarya): [results](https://docs.google.com/document/d/1IZEQX58qWEjf3J0Sild_eYqITg8nifvrlSkVpun6iQs/edit?usp=sharing)  
+
+Key Findings: [https://docs.google.com/presentation/d/1Mf8wqlfjqEHEtzDoljS1uQcfMXwn17cNB5Iusw7Zb04/edit?usp=sharing](https://docs.google.com/presentation/d/1Mf8wqlfjqEHEtzDoljS1uQcfMXwn17cNB5Iusw7Zb04/edit?usp=sharing)
 
 ---
 
 ## 🚀 **Next Steps**
 
-**You might consider addressing the following (as applicable):**
-
-* What are some of the limitations of your model?
+### **What are some of the limitations of your model?**  
 - For GSS, no consistent personal work value features, which is why we experimented with a smaller subset of the data that had some job fit features
-* What would you do differently with more time/resources?
+
+### **What would you do differently with more time/resources?**  
 - explore other datasets such as the ISSP or NCSG that have more personal work value related features
 - combine fit scoring analysis with feature analysis to see if we can improve our prediction even more.
 

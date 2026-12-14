@@ -81,19 +81,18 @@ Emails
 
 Data Used and Exploratory Data Analysis
 
-| Dataset          | Location      | Size & Role |
-|------------------|---------------| -------------|
-| GSS 2016-2024   |     |                     |
-| GSS 2018, 2022 |       |     |
-| ONET (FSU)   |   |     |
-| Gallup  |       |    |
+| Dataset          | Role |
+|------------------|---------------|
+| GSS 2016-2024   | Phase 1 of GSS Modeling, Experimenting with whether adding O*NET improves job satisfaction over just demographics   |
+| GSS 2018, 2022 |  Phase 2 of GSS Modeling, Adding Job-Fit related features to models to see how much improvement is made on job satisfaction prediction     | 
+| ONET (FSU)   |  Streamlined GSS/Gallup matching with O*NET occupational values |
+| Gallup  |  Job Quality data which was used to experiment with how person-job fit is determined/scored and how that affects job satisfaction prediction    |
 
 How we matched Gallup/GSS with ONET
 
+We wrote a matching script in Python that utilizes the FSU dataset.
+
 Insights from your Exploratory Data Analysis (EDA)
-
-Challenges and assumptions when working with the dataset(s)
-
 
 ![Logistic Regression drivers of job satisfaction](presentation_visuals/03_logreg_drivers.png)
 
@@ -101,6 +100,12 @@ Challenges and assumptions when working with the dataset(s)
 (../presentation_visuals/01_occupation_satisfaction.png)
 
 ![Logistic Regression drivers of job satisfaction (2018-2022 data + job fit features)](../presentation_visuals/07_teammate_models_comparison.png)
+
+Challenges and assumptions when working with the dataset(s):
+
+- Challenge: class imbalance with a majority of people selecting satisfied or very satisfied. We added class weight balancing parameters to our models and adjusted thresholds to turn satisfaction into a binary variable
+- Challenge: for GSS, there are no consistent personal work value features, chose to model with just 2018 and 2022 data as an experiment since it has job-fit related features from the QWL module
+- Challenge: matching GSS/Gallup to O*NET codes, used FSU dataset to streamline process due to time constraints.
 
 ---
 
@@ -153,6 +158,8 @@ Thank you to Coach Rajshri Jain, and Challenge Advisors Tim Liu and Jim Thompson
 FSU datset: https://claudepeppercenter.fsu.edu/onet-261/ 
 ONET: https://www.onetcenter.org/database.html
 GSS: https://gss.norc.org/
+QWL
+Gallup
 ---
 
 ## 📝 **License**

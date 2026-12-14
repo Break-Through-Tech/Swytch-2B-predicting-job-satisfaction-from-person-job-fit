@@ -17,8 +17,8 @@ Job satisfaction can affect employee well being and engagement, which makes it a
 | Jessica Liao     | @jessl314     | GSS EDA, modeling: 2018,2022 baseline + ONET and 'fit' features             |
 | Aishwarya Ramesh | @ashram15     | GSS EDA, data preprocessing, modeling 2016-2024 GSS baseline demographics + ONET features    |     
 | Angelina Binu    | @angbinu      | Gallup EDA, data preprocessing, baseline and O*NET modeling, model evaluation and comparison |     
-| Miskatul Moon    | @miskatulmoon | exploratory data analysis (EDA), data preprocessing                      |
-| Shiv Patel   | @shiv-355 | exploratory data analysis (EDA), data preprocessing                      |
+| Miskatul Moon    | @miskatulmoon | Gallup EDA, data preprocessing, baseline and O*NET modeling, person-job fit pipeline                  |
+| Shiv Patel   | @shiv-355 | Gallup modeling with 'fit' features, model evaluation and comparison|
 
 Emails
 
@@ -35,9 +35,9 @@ Emails
 
 ## 🎯 **Project Highlights**
 
-- Merged 2016-2024 GSS data with O*NET and [INSERT YEARS] Gallup data with O*NET to create a comprehensive dataset for our modeling
+- Merged 2016-2024 GSS data with O*NET and Gallup data with O*NET to create a comprehensive dataset for our modeling
 - Developed machine learning models using Logistic Regression, Random Forest, Decision Tree, LightGBM, and Keras Neural Networks to address predicting job satisfaction.
-- Achieved a 0.787 AUC with Random Forest and 0.92 F1 score with LightGBM by conducting a year subset experiment for GSS
+- Achieved a 0.787 AUC with Random Forest and 0.92 F1 score with LightGBM by conducting a year subset experiment of 2018+2022 for GSS
 - Generated valuable insights, such as that autonomy and advancement are top drivers of satisfaction, to inform buisness decisions at Swytch.
 
 ---
@@ -94,9 +94,6 @@ Insights from your Exploratory Data Analysis (EDA)
 
 Challenges and assumptions when working with the dataset(s)
 
-**Potential visualizations to include:**
-
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
 
 ![Logistic Regression drivers of job satisfaction](presentation_visuals/03_logreg_drivers.png)
 
@@ -116,7 +113,7 @@ Challenges and assumptions when working with the dataset(s)
 GSS:
 - developed a series of experiments using Logistic Regression, Random Forest, Decision Tree, LightGBM and Keras Neural Network
 - AUC/F1 evaulation metrics, baseline performace
-- 
+  
 
 
 ---

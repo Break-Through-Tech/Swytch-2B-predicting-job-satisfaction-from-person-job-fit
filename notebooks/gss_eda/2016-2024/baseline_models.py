@@ -29,7 +29,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
 
-DATA_PATH = Path(__file__).resolve().parent / "merged_onet_gss_dataset.csv"
+DATA_PATH = Path(__file__).resolve().parent.parent / "merged_onet_gss_dataset.csv"
 TARGET = "SATJOB_BINARY"
 WEIGHT = "WTSSNRPS"
 CATEGORICAL = ["SEX", "RACE", "MARITAL", "DEGREE", "REGION"]

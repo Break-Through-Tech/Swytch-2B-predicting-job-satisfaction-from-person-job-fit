@@ -2,10 +2,9 @@
 
 Reads the planned columns from the 2018-2022 extract, keeps people who are
 currently working and gave a valid job-satisfaction answer, and joins O*NET
-on the Census 2010 occupation code. The four quality-of-work-life items
-WKVSFAM, OVERWORK, WKDECIDE, and JOBSECOK are kept on their GSS codes.
-Categorical codes stay numeric so
-encoding can happen inside the training pipeline.
+on the Census 2010 occupation code. Work-condition and work-appraisal items
+are kept on their GSS codes. Categorical codes stay numeric so encoding
+can happen inside the training pipeline.
 """
 
 from __future__ import annotations
@@ -74,6 +73,10 @@ OUTPUT_COLUMNS = [
     "OVERWORK",
     "WKDECIDE",
     "JOBSECOK",
+    "WKFREEDM",
+    "MYSKILLS",
+    "OPDEVEL",
+    "LEARNNEW",
     *ONET_FEATURES,
 ]
 
@@ -105,6 +108,10 @@ INTEGER_COLUMNS = [
     "OVERWORK",
     "WKDECIDE",
     "JOBSECOK",
+    "WKFREEDM",
+    "MYSKILLS",
+    "OPDEVEL",
+    "LEARNNEW",
 ]
 
 
@@ -119,7 +126,16 @@ def as_nullable_int(series: pd.Series) -> pd.Series:
 
 
 # Quality-of-work-life items kept on the GSS codes. Model scripts orient them.
-QWL_FEATURES = ["WKVSFAM", "OVERWORK", "WKDECIDE", "JOBSECOK"]
+QWL_FEATURES = [
+    "WKVSFAM",
+    "OVERWORK",
+    "WKDECIDE",
+    "JOBSECOK",
+    "WKFREEDM",
+    "MYSKILLS",
+    "OPDEVEL",
+    "LEARNNEW",
+]
 
 
 def load_gss() -> pd.DataFrame:

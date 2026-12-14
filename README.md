@@ -81,12 +81,12 @@ Emails
 
 ### **Data Used and Exploratory Data Analysis**
 
-| Dataset          | Role |
-|------------------|---------------|
-| GSS 2016-2024   | Phase 1 of GSS Modeling, Experimenting with whether adding O*NET improves job satisfaction over just demographics   |
-| GSS 2018, 2022 |  Phase 2 of GSS Modeling, Adding Job-Fit related features to models to see how much improvement is made on job satisfaction prediction     | 
-| ONET (FSU)   |  Streamlined GSS/Gallup matching with O*NET occupational values |
-| Gallup  |  Job Quality data which was used to experiment with how person-job fit is determined/scored and how that affects job satisfaction prediction    |
+| Dataset          | Role | Source |
+|------------------|---------------| -------------- |
+| GSS 2016-2024   | Phase 1 of GSS Modeling, Experimenting with whether adding O*NET improves job satisfaction over just demographics   | [https://gss.norc.org/](https://gss.norc.org/), filter script: [`notebooks\gss_eda\filter_gss.py`](notebooks\gss_eda\filter_gss.py)  |
+| GSS 2018, 2022 |  Phase 2 of GSS Modeling, Adding Job-Fit related features to models to see how much improvement is made on job satisfaction prediction     |  [https://gss.norc.org/](https://gss.norc.org/), filter script: [`notebooks\gss_eda\2018-2022\filter_gss20182022.py`](notebooks\gss_eda\2018-2022\filter_gss20182022.py) |
+| ONET (FSU)   |  Streamlined GSS/Gallup matching with O*NET occupational values | [https://claudepeppercenter.fsu.edu/onet-261/](https://claudepeppercenter.fsu.edu/onet-261/)  |
+| Gallup  |  Job Quality data which was used to experiment with how person-job fit is determined/scored and how that affects job satisfaction prediction    | [https://www.gallup.com/analytics/691241/american-job-quality-study.aspx](https://www.gallup.com/analytics/691241/american-job-quality-study.aspx) |
 
 ### **How we matched Gallup/GSS with ONET**
 
@@ -126,7 +126,7 @@ Gallup Results: [`modeling\output`](modeling\output)
 GSS Results (Jessica): [results](https://docs.google.com/spreadsheets/d/1rBE3LgzIAKX5BnWUqQ-NkC1qVPmCYkYGc6FHSdTqZ3w/edit?usp=sharing)
 GSS Results (Aishwarya): [results](https://docs.google.com/document/d/1IZEQX58qWEjf3J0Sild_eYqITg8nifvrlSkVpun6iQs/edit?usp=sharing)  
 
-Key Findings: [https://docs.google.com/presentation/d/1Mf8wqlfjqEHEtzDoljS1uQcfMXwn17cNB5Iusw7Zb04/edit?usp=sharing](https://docs.google.com/presentation/d/1Mf8wqlfjqEHEtzDoljS1uQcfMXwn17cNB5Iusw7Zb04/edit?usp=sharing)
+Key Findings: [presentation](https://docs.google.com/presentation/d/1Mf8wqlfjqEHEtzDoljS1uQcfMXwn17cNB5Iusw7Zb04/edit?usp=sharing)
 
 ---
 
@@ -149,13 +149,9 @@ Thank you to Coach Rajshri Jain, and Challenge Advisors Tim Liu and Jim Thompson
 
 ## 📄 **References**  
 
-FSU datset: [https://claudepeppercenter.fsu.edu/onet-261/](https://claudepeppercenter.fsu.edu/onet-261/)  
-ONET: [https://www.onetcenter.org/database.html](https://claudepeppercenter.fsu.edu/onet-261/)  
-GSS: [https://gss.norc.org/](https://claudepeppercenter.fsu.edu/onet-261/)  
+ONET: [https://www.onetcenter.org/database.html](https://www.onetcenter.org/database.html)  
 QWL Overview: [https://gss.norc.org/quality-of-worklife.html](https://gss.norc.org/quality-of-worklife.html)
 - for question/feature information, go the [GSS data explorer](https://gssdataexplorer.norc.org/variables/vfilter) and filter by Quality of Work Life Module  
-
-Gallup: [https://www.gallup.com/analytics/691241/american-job-quality-study.aspx](https://www.gallup.com/analytics/691241/american-job-quality-study.aspx)
 
 ---
 
